@@ -12,7 +12,15 @@ function toggleTheme() {
   setTheme(current === 'dark' ? 'light' : 'dark');
 }
 
-toggleBtn.addEventListener('click', toggleTheme);
+toggleBtn.addEventListener('click', function () {
+  const current = document.documentElement.getAttribute('data-theme') || (prefersDark ? 'dark' : 'light');
+  const newTheme = current === 'dark' ? 'light' : 'dark';
+  // Add confirmation pop-up
+  const userConfirm = confirm(`Switch to ${newTheme} mode?`);
+  if (userConfirm) {
+    toggleTheme();
+  }
+});
 
 const savedTheme = localStorage.getItem('theme');
 if (savedTheme) {
